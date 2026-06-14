@@ -22,6 +22,7 @@ Controls:
 """
 
 from __future__ import annotations
+import argparse
 import json
 import time
 from dataclasses import dataclass
@@ -29,8 +30,9 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
+from .camera_util import DEFAULT_CAMERA_INDEX, open_camera
 from .haar_5pt import Haar5ptDetector, align_face_5pt
-from .embed import ArcFaceEmbedderONNX
+from .recognize import ArcFaceEmbedderONNX
 
 
 # -------------------------
@@ -42,7 +44,9 @@ class EnrollConfig:
     out_db_json: Path = Path("data/db/face_db.json")
     save_crops: bool = True
     crops_dir: Path = Path("data/enroll")
-    samples_needed: int = 15
+    samples_needed: int = 20
+    samples_min: int = 10
+    samples_max: int = 30
     auto_capture_every_s: float = 0.25
     max_existing_crops: int = 300
     # UI
@@ -81,19 +85,6 @@ def mean_embedding(embeddings: List[np.ndarray]) -> np.ndarray:
     return m.astype(np.float32)
 
 
-def _open_any_camera(indices: List[int] = [0, 1, 2, 3]) -> cv2.VideoCapture:
-    """
-    Try a list of camera indices and return the first opened capture.
-    Raises RuntimeError if none can be opened.
-    """
-    for idx in indices:
-        cap = cv2.VideoCapture(idx)
-        if cap.isOpened():
-            return cap
-        cap.release()
-    raise RuntimeError(f"Failed to open camera. Tried indices: {indices}")
-
-
 # -------------------------
 # Crops loader
 # -------------------------
@@ -124,7 +115,7 @@ def load_existing_samples_from_crops(
             continue
         try:
             r = emb.embed(img)
-            base.append(r.embedding)
+            base.append(r)
         except Exception:
             continue
     return base
@@ -180,7 +171,7 @@ def draw_status(
 # -------------------------
 # Main
 # -------------------------
-def main():
+def main(camera_index: int = DEFAULT_CAMERA_INDEX):
     cfg = EnrollConfig()
     ensure_dirs(cfg)
 
@@ -189,7 +180,7 @@ def main():
         print("No name provided. Exiting.")
         return
 
-    det = Haar5ptDetector(min_size=(70, 70), smooth_alpha=0.80, debug=False)
+    det = Haar5ptDetector(min_size=(70, 70), smooth_alpha=0.35, debug=False)
     emb = ArcFaceEmbedderONNX(
         model_path="models/embedder_arcface.onnx",
         input_size=(112, 112),
@@ -212,9 +203,9 @@ def main():
 
     auto = False
     last_auto = 0.0
+    last_aligned = np.zeros((112, 112, 3), dtype=np.uint8)
 
-    # Try several camera indices so it works across different machines
-    cap = _open_any_camera()
+    cap = open_camera(camera_index)
 
     cv2.namedWindow(cfg.window_main, cv2.WINDOW_NORMAL)
     cv2.namedWindow(cfg.window_aligned, cv2.WINDOW_NORMAL)
@@ -239,6 +230,7 @@ def main():
             if not ok:
                 break
 
+            frame = cv2.flip(frame, 1)
             vis = frame.copy()
             faces = det.detect(frame, max_faces=1)
             aligned: Optional[np.ndarray] = None
@@ -249,18 +241,21 @@ def main():
                 for x, y in f.kps.astype(int):
                     cv2.circle(vis, (int(x), int(y)), 3, (0, 255, 0), -1)
                 aligned, _ = align_face_5pt(frame, f.kps, out_size=(112, 112))
-                cv2.imshow(cfg.window_aligned, aligned)
+                if aligned is not None and aligned.mean() > 1.0:
+                    last_aligned = aligned
+                cv2.imshow(cfg.window_aligned, last_aligned)
             else:
-                cv2.imshow(cfg.window_aligned, np.zeros((112, 112, 3), dtype=np.uint8))
+                cv2.imshow(cfg.window_aligned, last_aligned)
 
             now = time.time()
             if (
                 auto
                 and aligned is not None
+                and aligned.mean() > 1.0
                 and (now - last_auto) >= cfg.auto_capture_every_s
             ):
                 r = emb.embed(aligned)
-                new_samples.append(r.embedding)
+                new_samples.append(r)
                 last_auto = now
                 status_msg = f"Auto captured NEW ({len(new_samples)})"
                 if cfg.save_crops:
@@ -308,22 +303,29 @@ def main():
                 new_samples.clear()
                 status_msg = "NEW samples reset (existing kept)."
             if key == ord(" "):
-                if aligned is None:
-                    status_msg = "No face detected. Not captured."
+                if aligned is None or aligned.mean() <= 1.0:
+                    status_msg = "No stable face alignment. Hold still, face the camera."
                 else:
                     r = emb.embed(aligned)
-                    new_samples.append(r.embedding)
+                    new_samples.append(r)
                     status_msg = f"Captured NEW ({len(new_samples)})"
                     if cfg.save_crops:
                         fn = person_dir / f"{int(time.time() * 1000)}.jpg"
                         cv2.imwrite(str(fn), aligned)
             if key == ord("s"):
                 total = len(base_samples) + len(new_samples)
-                if total < max(3, cfg.samples_needed // 2):
-                    status_msg = f"Not enough total samples to save (have {total})."
+                if total < cfg.samples_min:
+                    status_msg = (
+                        f"Need at least {cfg.samples_min} samples (have {total}). "
+                        f"Capture {cfg.samples_min}–{cfg.samples_max} under varied angles."
+                    )
                     continue
+                if total > cfg.samples_max:
+                    status_msg = f"Using first {cfg.samples_max} of {total} samples."
+                    all_samples = (base_samples + new_samples)[: cfg.samples_max]
+                else:
+                    all_samples = base_samples + new_samples
 
-                all_samples = base_samples + new_samples
                 template = mean_embedding(all_samples)
                 db[name] = template
 
@@ -350,4 +352,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Enroll a speaker face into the local DB")
+    parser.add_argument(
+        "--camera",
+        type=int,
+        default=DEFAULT_CAMERA_INDEX,
+        help="Camera index (default: 1 for external USB camera)",
+    )
+    args = parser.parse_args()
+    main(camera_index=args.camera)

@@ -1,0 +1,113 @@
+timestamp,speaker_id,confidence,motor_command,lock_state,details
+2026-06-12 15:03:20,kevine,0.8163,CENTERED,LOCKED,speaker locked (sim=0.82)
+2026-06-12 15:03:20,kevine,0.8163,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:03:20,kevine,0.8163,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:03:21,kevine,0.8163,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:03:21,kevine,0.8163,SCAN,SEARCHING,target disappeared
+2026-06-12 15:03:21,kevine,0.8406,CENTERED,LOCKED,speaker locked (sim=0.84)
+2026-06-12 15:03:21,kevine,0.8406,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:03:21,kevine,0.8406,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:03:21,kevine,0.7794,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.78)
+2026-06-12 15:03:21,kevine,0.7794,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:03:22,kevine,0.8248,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:03:22,kevine,0.8511,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.85)
+2026-06-12 15:03:22,kevine,0.8511,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:03:23,kevine,0.8520,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:03:24,kevine,0.8303,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.83)
+2026-06-12 15:03:24,kevine,0.8303,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:03:24,kevine,0.8303,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:03:24,kevine,0.8296,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.83)
+2026-06-12 15:03:24,kevine,0.8296,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:03:24,kevine,0.8011,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:03:25,kevine,0.8011,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:03:25,kevine,0.8011,SCAN,SEARCHING,target disappeared
+2026-06-12 15:05:20,kevine,0.6109,CENTERED,LOCKED,speaker locked (sim=0.61)
+2026-06-12 15:05:20,kevine,0.6109,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:05:20,kevine,0.6109,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:05:20,kevine,0.6109,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:05:20,kevine,0.6109,SCAN,SEARCHING,target disappeared
+2026-06-12 15:05:22,kevine,0.5332,CENTERED,LOCKED,speaker locked (sim=0.53)
+2026-06-12 15:05:22,kevine,0.5332,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-12 15:05:22,kevine,0.7241,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:05:24,kevine,0.7798,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:05:24,kevine,0.7798,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:05:24,kevine,0.7798,SCAN,SEARCHING,target disappeared
+2026-06-12 15:05:25,kevine,0.8164,CENTERED,LOCKED,speaker locked (sim=0.82)
+2026-06-12 15:05:25,kevine,0.8164,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:05:25,kevine,0.8164,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:05:25,kevine,0.7798,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.78)
+2026-06-12 15:05:25,kevine,0.7798,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:05:26,kevine,0.8332,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:05:26,kevine,0.8455,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:05:26,kevine,0.8455,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:05:26,kevine,0.8455,SCAN,SEARCHING,target disappeared
+2026-06-12 15:06:28,kevine,0.7774,CENTERED,LOCKED,speaker locked (sim=0.78)
+2026-06-12 15:06:28,kevine,0.7774,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:06:29,kevine,0.7774,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:06:29,kevine,0.7774,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:06:29,kevine,0.7774,SCAN,SEARCHING,target disappeared
+2026-06-12 15:06:31,kevine,0.6323,CENTERED,LOCKED,speaker locked (sim=0.63)
+2026-06-12 15:06:31,kevine,0.6323,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:06:32,kevine,0.6393,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:06:33,kevine,0.6393,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:06:33,kevine,0.6393,SCAN,SEARCHING,target disappeared
+2026-06-12 15:06:35,kevine,0.7277,CENTERED,LOCKED,speaker locked (sim=0.73)
+2026-06-12 15:06:35,kevine,0.7277,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:06:38,kevine,0.7039,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:06:40,kevine,0.7039,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:06:40,kevine,0.7039,SCAN,SEARCHING,target disappeared
+2026-06-12 15:07:09,kevine,0.7308,CENTERED,LOCKED,speaker locked (sim=0.73)
+2026-06-12 15:07:09,kevine,0.7308,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:07:09,kevine,0.7308,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:07:09,kevine,0.7308,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:07:09,kevine,0.7308,SCAN,SEARCHING,target disappeared
+2026-06-12 15:07:11,kevine,0.7374,CENTERED,LOCKED,speaker locked (sim=0.74)
+2026-06-12 15:07:11,kevine,0.7374,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:07:12,kevine,0.5279,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:07:14,kevine,0.4574,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.46)
+2026-06-12 15:07:14,kevine,0.4574,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:07:14,kevine,0.4574,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:07:14,kevine,0.4574,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:07:14,kevine,0.4574,SCAN,SEARCHING,target disappeared
+2026-06-12 15:07:15,kevine,0.5874,CENTERED,LOCKED,speaker locked (sim=0.59)
+2026-06-12 15:07:15,kevine,0.5874,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:07:16,kevine,0.7662,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-12 15:07:17,kevine,0.8303,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:07:17,kevine,0.8303,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:07:17,kevine,0.8303,SCAN,SEARCHING,target disappeared
+2026-06-12 15:07:21,kevine,0.6313,CENTERED,LOCKED,speaker locked (sim=0.63)
+2026-06-12 15:07:21,kevine,0.6313,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:07:21,kevine,0.6313,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:07:22,kevine,0.4203,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.42)
+2026-06-12 15:07:22,kevine,0.4203,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-12 15:07:22,kevine,0.4203,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:07:22,kevine,0.4203,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:07:22,kevine,0.4203,SCAN,SEARCHING,target disappeared
+2026-06-12 15:08:10,kevine,0.7467,CENTERED,LOCKED,speaker locked (sim=0.75)
+2026-06-12 15:08:10,kevine,0.7467,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:08:10,kevine,0.7467,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:08:11,kevine,0.7467,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:08:11,kevine,0.7467,SCAN,SEARCHING,target disappeared
+2026-06-12 15:08:14,kevine,0.7320,CENTERED,LOCKED,speaker locked (sim=0.73)
+2026-06-12 15:08:14,kevine,0.7320,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:08:14,kevine,0.7320,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:08:15,kevine,0.8839,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.88)
+2026-06-12 15:08:15,kevine,0.8839,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-12 15:08:16,kevine,0.8742,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:08:18,kevine,0.8005,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:08:18,kevine,0.7209,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.72)
+2026-06-12 15:08:18,kevine,0.7209,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:08:19,kevine,0.7145,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:08:21,kevine,0.8018,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.80)
+2026-06-12 15:08:21,kevine,0.8018,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:08:21,kevine,0.8018,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:08:22,kevine,0.8018,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:08:22,kevine,0.8018,SCAN,SEARCHING,target disappeared
+2026-06-12 15:09:04,kevine,0.8304,CENTERED,LOCKED,speaker locked (sim=0.83)
+2026-06-12 15:09:04,kevine,0.8304,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:09:04,kevine,0.8304,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:09:05,kevine,0.8216,CENTERED,LOCKED,speaker re-acquired after occlusion (sim=0.82)
+2026-06-12 15:09:05,kevine,0.8216,CENTERED,LOCKED,face centered in frame
+2026-06-12 15:09:08,kevine,0.7594,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 15:09:08,kevine,0.7594,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 15:09:08,kevine,0.7594,SCAN,SEARCHING,target disappeared

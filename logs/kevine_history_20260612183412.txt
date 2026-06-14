@@ -1,0 +1,20 @@
+18:34:21 | LOCK_ACQUIRED | speaker=kevine | conf=0.81 | motor=CENTERED | speaker locked (sim=0.81)
+18:34:21 | CENTERED | speaker=kevine | conf=0.81 | motor=CENTERED | face centered in frame
+18:34:25 | MOVED_RIGHT | speaker=kevine | conf=0.85 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+18:34:27 | STOPPED | speaker=kevine | conf=0.85 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+18:34:27 | LOCK_REACQUIRED | speaker=kevine | conf=0.81 | motor=CENTERED | speaker re-acquired after occlusion (sim=0.81)
+18:34:27 | MOVED_RIGHT | speaker=kevine | conf=0.81 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+18:34:30 | CENTERED | speaker=kevine | conf=0.77 | motor=CENTERED | face centered in frame
+18:34:31 | MOVED_LEFT | speaker=kevine | conf=0.82 | motor=MOVED_LEFT | speaker left of center — rotate camera left
+18:34:36 | CENTERED | speaker=kevine | conf=0.86 | motor=CENTERED | face centered in frame
+18:34:38 | MOVED_RIGHT | speaker=kevine | conf=0.78 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+18:34:39 | STOPPED | speaker=kevine | conf=0.78 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+18:34:40 | OUT_OF_FRAME | speaker=kevine | conf=0.78 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+18:34:40 | LOCK_LOST | speaker=kevine | conf=0.78 | motor=SCAN | target disappeared
+18:34:42 | LOCK_ACQUIRED | speaker=kevine | conf=0.82 | motor=CENTERED | speaker locked (sim=0.82)
+18:34:42 | CENTERED | speaker=kevine | conf=0.82 | motor=CENTERED | face centered in frame
+18:34:43 | MOVED_LEFT | speaker=kevine | conf=0.70 | motor=MOVED_LEFT | speaker left of center — rotate camera left
+18:34:43 | CENTERED | speaker=kevine | conf=0.75 | motor=CENTERED | face centered in frame
+18:34:45 | STOPPED | speaker=kevine | conf=0.77 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+18:34:46 | OUT_OF_FRAME | speaker=kevine | conf=0.77 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+18:34:46 | LOCK_LOST | speaker=kevine | conf=0.77 | motor=SCAN | target disappeared

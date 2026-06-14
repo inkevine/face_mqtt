@@ -1,0 +1,6 @@
+timestamp,speaker_id,confidence,motor_command,lock_state,details
+2026-06-14 13:44:38,kevine,0.7333,CENTERED,LOCKED,speaker locked (sim=0.73)
+2026-06-14 13:44:38,kevine,0.7333,CENTERED,LOCKED,face centered in frame
+2026-06-14 13:44:42,kevine,0.6506,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-14 13:44:43,kevine,0.6506,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-14 13:44:43,kevine,0.6506,SCAN,SEARCHING,target disappeared

@@ -1,0 +1,24 @@
+timestamp,speaker_id,confidence,motor_command,lock_state,details
+2026-06-12 17:43:18,kevine,0.7585,CENTERED,LOCKED,speaker locked (sim=0.76)
+2026-06-12 17:43:18,kevine,0.7585,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-12 17:43:20,kevine,0.6806,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 17:43:21,kevine,0.6806,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 17:43:21,kevine,0.6806,SCAN,SEARCHING,target disappeared
+2026-06-12 17:43:23,kevine,0.7872,CENTERED,LOCKED,speaker locked (sim=0.79)
+2026-06-12 17:43:23,kevine,0.7872,CENTERED,LOCKED,face centered in frame
+2026-06-12 17:43:24,kevine,0.7726,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-12 17:43:28,kevine,0.7087,CENTERED,LOCKED,face centered in frame
+2026-06-12 17:43:30,kevine,0.6893,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-12 17:43:33,kevine,0.6893,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 17:43:34,kevine,0.6893,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 17:43:34,kevine,0.6893,SCAN,SEARCHING,target disappeared
+2026-06-12 17:44:04,kevine,0.8083,CENTERED,LOCKED,speaker locked (sim=0.81)
+2026-06-12 17:44:04,kevine,0.8083,CENTERED,LOCKED,face centered in frame
+2026-06-12 17:44:06,kevine,0.8083,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 17:44:07,kevine,0.8083,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 17:44:07,kevine,0.8083,SCAN,SEARCHING,target disappeared
+2026-06-12 17:47:04,kevine,0.5138,CENTERED,LOCKED,speaker locked (sim=0.51)
+2026-06-12 17:47:04,kevine,0.5138,CENTERED,LOCKED,face centered in frame
+2026-06-12 17:47:06,kevine,0.4256,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-12 17:47:07,kevine,0.4256,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-12 17:47:07,kevine,0.4256,SCAN,SEARCHING,target disappeared

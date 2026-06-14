@@ -1,0 +1,24 @@
+timestamp,speaker_id,confidence,motor_command,lock_state,details
+2026-06-14 13:50:55,oliver,0.7601,CENTERED,LOCKED,speaker locked (sim=0.76)
+2026-06-14 13:50:55,oliver,0.7601,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-14 13:50:55,oliver,0.7784,CENTERED,LOCKED,face centered in frame
+2026-06-14 13:50:56,oliver,0.8159,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-14 13:50:59,oliver,0.7944,CENTERED,LOCKED,face centered in frame
+2026-06-14 13:51:03,oliver,0.7697,MOVED_RIGHT,LOCKED,speaker right of center — rotate camera right
+2026-06-14 13:51:05,oliver,0.7219,CENTERED,LOCKED,face centered in frame
+2026-06-14 13:51:08,oliver,0.6683,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-14 13:51:09,oliver,0.6683,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-14 13:51:09,oliver,0.6683,SCAN,SEARCHING,target disappeared
+2026-06-14 13:51:31,oliver,0.8031,CENTERED,LOCKED,speaker locked (sim=0.80)
+2026-06-14 13:51:31,oliver,0.8031,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-14 13:51:31,oliver,0.8255,CENTERED,LOCKED,face centered in frame
+2026-06-14 13:51:31,oliver,0.7518,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-14 13:51:33,oliver,0.7544,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-14 13:51:34,oliver,0.7544,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-14 13:51:34,oliver,0.7544,SCAN,SEARCHING,target disappeared
+2026-06-14 13:51:40,oliver,0.6967,CENTERED,LOCKED,speaker locked (sim=0.70)
+2026-06-14 13:51:40,oliver,0.6967,CENTERED,LOCKED,face centered in frame
+2026-06-14 13:51:40,oliver,0.5772,MOVED_LEFT,LOCKED,speaker left of center — rotate camera left
+2026-06-14 13:51:42,oliver,0.5772,STOPPED,RECOVERING,brief occlusion — holding position for re-acquisition
+2026-06-14 13:51:45,oliver,0.5772,OUT_OF_FRAME,SEARCHING,speaker left frame — entering scan mode
+2026-06-14 13:51:45,oliver,0.5772,SCAN,SEARCHING,target disappeared

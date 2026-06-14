@@ -1,0 +1,23 @@
+17:43:18 | LOCK_ACQUIRED | speaker=kevine | conf=0.76 | motor=CENTERED | speaker locked (sim=0.76)
+17:43:18 | MOVED_RIGHT | speaker=kevine | conf=0.76 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+17:43:20 | STOPPED | speaker=kevine | conf=0.68 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+17:43:21 | OUT_OF_FRAME | speaker=kevine | conf=0.68 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+17:43:21 | LOCK_LOST | speaker=kevine | conf=0.68 | motor=SCAN | target disappeared
+17:43:23 | LOCK_ACQUIRED | speaker=kevine | conf=0.79 | motor=CENTERED | speaker locked (sim=0.79)
+17:43:23 | CENTERED | speaker=kevine | conf=0.79 | motor=CENTERED | face centered in frame
+17:43:24 | MOVED_RIGHT | speaker=kevine | conf=0.77 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+17:43:28 | CENTERED | speaker=kevine | conf=0.71 | motor=CENTERED | face centered in frame
+17:43:30 | MOVED_RIGHT | speaker=kevine | conf=0.69 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+17:43:33 | STOPPED | speaker=kevine | conf=0.69 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+17:43:34 | OUT_OF_FRAME | speaker=kevine | conf=0.69 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+17:43:34 | LOCK_LOST | speaker=kevine | conf=0.69 | motor=SCAN | target disappeared
+17:44:04 | LOCK_ACQUIRED | speaker=kevine | conf=0.81 | motor=CENTERED | speaker locked (sim=0.81)
+17:44:04 | CENTERED | speaker=kevine | conf=0.81 | motor=CENTERED | face centered in frame
+17:44:06 | STOPPED | speaker=kevine | conf=0.81 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+17:44:07 | OUT_OF_FRAME | speaker=kevine | conf=0.81 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+17:44:07 | LOCK_LOST | speaker=kevine | conf=0.81 | motor=SCAN | target disappeared
+17:47:04 | LOCK_ACQUIRED | speaker=kevine | conf=0.51 | motor=CENTERED | speaker locked (sim=0.51)
+17:47:04 | CENTERED | speaker=kevine | conf=0.51 | motor=CENTERED | face centered in frame
+17:47:06 | STOPPED | speaker=kevine | conf=0.43 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+17:47:07 | OUT_OF_FRAME | speaker=kevine | conf=0.43 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+17:47:07 | LOCK_LOST | speaker=kevine | conf=0.43 | motor=SCAN | target disappeared

@@ -5,7 +5,7 @@ Haar (multi-face) -> FaceMesh 5pt (per-face ROI) -> align_face_5pt (112x112)
 -> ArcFace ONNX embedding -> cosine distance to DB -> label each face.
 Run:
 python -m src.recognize
-Keys:
+Keys:cv2.VideoCapture
 q : quit
 r : reload DB from disk (data/db/face_db.npz)
 +/- : adjust threshold (distance) live
@@ -207,8 +207,8 @@ class ArcFaceEmbedderONNX:
             )
         rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB).astype(np.float32)
         rgb = (rgb - 127.5) / 128.0
-        # Model expects NHWC: (1, H, W, 3)
-        x = rgb[None, ...]
+        # Model expects NCHW: (1, 3, H, W)
+        x = rgb.transpose(2, 0, 1)[None, ...]
         return x.astype(np.float32)
 
     @staticmethod
@@ -406,7 +406,7 @@ def main():
     )
     db = load_db_npz(db_path)
     matcher = FaceDBMatcher(db=db, dist_thresh=0.62)
-    cap = cv2.VideoCapture(1)
+    cap =cv2.VideoCapture(0, cv2.CAP_DSHOW)
     if not cap.isOpened():
         raise RuntimeError("Camera not available")
     print("Recognize (multi-face). q=quit, r=reload DB, +/- threshold, d=debug overlay")

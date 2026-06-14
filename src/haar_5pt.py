@@ -102,6 +102,11 @@ def align_face_5pt(
     Returns (aligned_bgr, M)
     """
     M = _estimate_norm_5pt(kps_5x2, out_size=out_size)
+    if not _warp_scale_ok(M):
+        out_w, out_h = int(out_size[0]), int(out_size[1])
+        blank = np.zeros((out_h, out_w, 3), dtype=np.uint8)
+        return blank, M
+
     out_w, out_h = int(out_size[0]), int(out_size[1])
 
     aligned = cv2.warpAffine(
@@ -176,6 +181,51 @@ def _ema(prev: Optional[np.ndarray], cur: np.ndarray, alpha: float) -> np.ndarra
     if prev is None:
         return cur.astype(np.float32)
     return (alpha * prev + (1.0 - alpha) * cur).astype(np.float32)
+
+
+def _warp_scale_ok(M: np.ndarray, min_scale: float = 0.25, max_scale: float = 4.0) -> bool:
+    """Reject affine transforms that would crop/zoom to the wrong region."""
+    if M is None:
+        return False
+    sx = float(np.hypot(M[0, 0], M[0, 1]))
+    sy = float(np.hypot(M[1, 0], M[1, 1]))
+    scale = (sx + sy) / 2.0
+    return min_scale <= scale <= max_scale
+
+
+def _extract_5pt_from_landmarks(lm, W: int, H: int, use_iris: bool = True) -> np.ndarray:
+    """
+    Extract stable 5-point landmarks from a MediaPipe FaceMesh result.
+    Prefers iris centers (468/473) when refine_landmarks is enabled.
+    """
+    def pt(idx):
+        p = lm[idx]
+        return [p.x * W, p.y * H]
+
+    if use_iris and len(lm) > 473:
+        left_eye = pt(468)
+        right_eye = pt(473)
+    else:
+        left_eye = pt(33)
+        right_eye = pt(263)
+
+    kps = np.array(
+        [
+            left_eye,
+            right_eye,
+            pt(1),    # nose tip
+            pt(61),   # mouth left
+            pt(291),  # mouth right
+        ],
+        dtype=np.float32,
+    )
+
+    if kps[0, 0] > kps[1, 0]:
+        kps[[0, 1]] = kps[[1, 0]]
+    if kps[3, 0] > kps[4, 0]:
+        kps[[3, 4]] = kps[[4, 3]]
+
+    return kps
 
 
 def _kps_span_ok(kps: np.ndarray, min_eye_dist: float = 12.0) -> bool:
@@ -257,39 +307,19 @@ class Haar5ptDetector:
 
         return faces.astype(np.int32)
 
-    def _facemesh_5pt(self, frame_bgr: np.ndarray) -> Optional[np.ndarray]:
+    def _facemesh_5pt_roi(self, roi_bgr: np.ndarray) -> Optional[np.ndarray]:
+        """Run FaceMesh on a Haar face crop so landmarks match the detected face."""
         if self.mp_face_mesh is None:
             return None
-        H, W = frame_bgr.shape[:2]
-        rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
-
+        rh, rw = roi_bgr.shape[:2]
+        if rh < 20 or rw < 20:
+            return None
+        rgb = cv2.cvtColor(roi_bgr, cv2.COLOR_BGR2RGB)
         res = self.mp_face_mesh.process(rgb)
         if not res.multi_face_landmarks:
             return None
-
         lm = res.multi_face_landmarks[0].landmark
-
-        idxs = [
-            self.IDX_LEFT_EYE,
-            self.IDX_RIGHT_EYE,
-            self.IDX_NOSE_TIP,
-            self.IDX_MOUTH_LEFT,
-            self.IDX_MOUTH_RIGHT,
-        ]
-
-        pts = []
-        for i in idxs:
-            p = lm[i]
-            pts.append([p.x * W, p.y * H])
-
-        kps = np.array(pts, dtype=np.float32)
-
-        if kps[0, 0] > kps[1, 0]:
-            kps[[0, 1]] = kps[[1, 0]]
-        if kps[3, 0] > kps[4, 0]:
-            kps[[3, 4]] = kps[[4, 3]]
-
-        return kps
+        return _extract_5pt_from_landmarks(lm, rw, rh)
 
     def detect(self, frame_bgr: np.ndarray, max_faces: int = 1) -> List[FaceKpsBox]:
         H, W = frame_bgr.shape[:2]
@@ -300,65 +330,56 @@ class Haar5ptDetector:
             return []
 
         areas = faces[:, 2] * faces[:, 3]
-        i = int(np.argmax(areas))
-        x, y, w, h = faces[i].tolist()
+        order = np.argsort(areas)[::-1][:max_faces]
 
-        if self.mp_face_mesh is None:
-            kps = _approx_5pt_from_haar_box(x, y, w, h)
-        else:
-            kps = self._facemesh_5pt(frame_bgr)
-            if kps is None:
+        results: List[FaceKpsBox] = []
+        for idx in order:
+            x, y, w, h = faces[idx].tolist()
+
+            if self.mp_face_mesh is None:
+                kps = _approx_5pt_from_haar_box(x, y, w, h)
+            else:
+                mx, my = 0.25 * w, 0.35 * h
+                rx1 = max(0, int(x - mx))
+                ry1 = max(0, int(y - my))
+                rx2 = min(W, int(x + w + mx))
+                ry2 = min(H, int(y + h + my))
+                kps_roi = self._facemesh_5pt_roi(frame_bgr[ry1:ry2, rx1:rx2])
+                if kps_roi is None:
+                    if self.debug:
+                        print("[haar_5pt] FaceMesh failed on Haar ROI -> skip")
+                    continue
+                kps = kps_roi.copy()
+                kps[:, 0] += float(rx1)
+                kps[:, 1] += float(ry1)
+
+            if not _kps_span_ok(kps, min_eye_dist=max(10.0, 0.18 * w)):
                 if self.debug:
-                    print("[haar_5pt] Haar face found but FaceMesh returned none -> reject")
-                return []
+                    print("[haar_5pt] 5pt geometry sanity failed -> skip")
+                continue
 
-            margin = 0.35
-            x1m = x - margin * w
-            y1m = y - margin * h
-            x2m = x + (1.0 + margin) * w
-            y2m = y + (1.0 + margin) * h
+            box = _bbox_from_5pt(kps, pad_x=0.55, pad_y_top=0.85, pad_y_bot=1.15)
+            box = _clip_box_xyxy(box, W, H)
 
-            inside = (
-                (kps[:, 0] >= x1m)
-                & (kps[:, 0] <= x2m)
-                & (kps[:, 1] >= y1m)
-                & (kps[:, 1] <= y2m)
+            box_s = _ema(self._prev_box, box, self.smooth_alpha)
+            kps_s = _ema(self._prev_kps, kps, self.smooth_alpha)
+
+            self._prev_box = box_s.copy()
+            self._prev_kps = kps_s.copy()
+
+            x1, y1, x2, y2 = box_s.tolist()
+            results.append(
+                FaceKpsBox(
+                    x1=int(round(x1)),
+                    y1=int(round(y1)),
+                    x2=int(round(x2)),
+                    y2=int(round(y2)),
+                    score=1.0,
+                    kps=kps_s.astype(np.float32),
+                )
             )
 
-            if inside.mean() < 0.60:
-                if self.debug:
-                    print(
-                        "[haar_5pt] FaceMesh points not consistent with Haar box -> reject"
-                    )
-                return []
-
-        if not _kps_span_ok(kps, min_eye_dist=max(10.0, 0.18 * w)):
-            if self.debug:
-                print("[haar_5pt] 5pt geometry sanity failed -> reject")
-            return []
-
-        box = _bbox_from_5pt(kps, pad_x=0.55, pad_y_top=0.85, pad_y_bot=1.15)
-        box = _clip_box_xyxy(box, W, H)
-
-        box_s = _ema(self._prev_box, box, self.smooth_alpha)
-        kps_s = _ema(self._prev_kps, kps, self.smooth_alpha)
-
-        self._prev_box = box_s.copy()
-        self._prev_kps = kps_s.copy()
-
-        x1, y1, x2, y2 = box_s.tolist()
-        score = 1.0
-
-        return [
-            FaceKpsBox(
-                x1=int(round(x1)),
-                y1=int(round(y1)),
-                x2=int(round(x2)),
-                y2=int(round(y2)),
-                score=float(score),
-                kps=kps_s.astype(np.float32),
-            )
-        ][:max_faces]
+        return results
 
     def detect_with_mesh(self, frame_bgr: np.ndarray, max_faces: int = 1) -> Tuple[List[FaceKpsBox], Optional[any]]:
         """
@@ -403,15 +424,7 @@ class Haar5ptDetector:
         results = []
         
         for lm_list in res.multi_face_landmarks:
-            lm = lm_list.landmark
-            
-            idxs = [self.IDX_LEFT_EYE, self.IDX_RIGHT_EYE, self.IDX_NOSE_TIP, self.IDX_MOUTH_LEFT, self.IDX_MOUTH_RIGHT]
-            pts = [[lm[j].x * W, lm[j].y * H] for j in idxs]
-            kps = np.array(pts, dtype=np.float32)
-            
-            if kps[0, 0] > kps[1, 0]: kps[[0, 1]] = kps[[1, 0]]
-            if kps[3, 0] > kps[4, 0]: kps[[3, 4]] = kps[[4, 3]]
-            
+            kps = _extract_5pt_from_landmarks(lm_list.landmark, W, H)
             # Check consistency with ANY Haar box
             # matched = False
             # for hf in haar_faces:

@@ -1,129 +1,89 @@
-# Face Recognition with ArcFace ONNX and 5-Point Alignment
+# AI-Powered Single-Speaker Face Recognition & Camera Tracking
 
+**BENAX Technologies Ltd — Integrated Assessment**
 
-This project implements a **Distributed Face Recognition and Tracking System** for IoT-based servo control using:
+A PC-based vision system that locks onto one pre-enrolled speaker, ignores other faces, and drives a servo-mounted camera over MQTT via an ESP8266.
 
-- **ArcFace** model (ONNX) for face recognition
-- **5-point facial landmark alignment** for precise face detection
-- **MQTT** for distributed communication between components
-- **ESP8266** microcontroller for edge-based servo control
-- **Real-time Web Dashboard** for system monitoring
+## Features (Assessment Spec)
 
-The system is designed for **embedded systems applications**, demonstrating how computer vision, IoT communication, and edge computing work together in a practical face-tracking servo control system.
+| Feature | Status |
+|---------|--------|
+| Speaker enrollment (10–30 samples → embedding) | ✅ `src/enroll.py` |
+| Single-identity recognition (speaker lock) | ✅ `src/face_locking.py` |
+| Face tracking → motor commands | ✅ `src/vision_node.py` |
+| MQTT motor control on ESP8266 | ✅ `esp8266/vision_servo/` |
+| Re-acquisition after occlusion | ✅ RECOVERING state |
+| Evidence logging (ID, confidence, timestamps, commands) | ✅ `logs/` folder |
 
-## Table of Contents
+## Motor Commands
 
-- [Assessment Details (Week 06)](#assessment-details-week-06)
-- [System Architecture](#system-architecture)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Quick Start](#quick-start)
-- [Usage](#usage)
+`MOVED_LEFT` · `MOVED_RIGHT` · `CENTERED` · `STOPPED` · `SCAN` · `OUT_OF_FRAME`
 
-## System Architecture
+## Quick Start
 
-This distributed system consists of four main components:
+```powershell
+pip install -r requirements.txt
+cd backend && npm install && cd ..
 
-1. **Vision Node (PC)**: Detects, recognizes, and tracks faces using ArcFace and MediaPipe. Publishes movement commands via MQTT.
-2. **MQTT Broker (VPS)**: Central message broker facilitating communication between all components.
-3. **ESP8266 (Edge Controller)**: Subscribes to movement commands and controls a servo motor to physically track the detected face.
-4. **Web Dashboard**: Real-time visualization of system status, tracking data, and lock status.
+# 1. Enroll speaker
+python -m src.enroll
 
-## Features
+# 2. Terminal 1 — MQTT broker
+mosquitto -c mosquitto.conf
 
-- **Face Recognition & Locking**: Lock onto a specific enrolled identity and track their movements
-- **Distributed Architecture**: Components communicate via MQTT, allowing flexible deployment
-- **Real-time Servo Control**: ESP8266 controls servo motor based on face position
-- **Live Dashboard**: Web-based monitoring with WebSocket updates
-- **Action Detection**: Detects blinks, smiles, and head movements
-- **CPU-friendly**: Runs on standard laptops without GPU requirements
+# 3. Terminal 2 — Backend
+cd backend && npm start
+
+# 4. Terminal 3 — Vision node
+python src/vision_node.py --broker localhost --name YOUR_NAME
+
+# 5. Browser
+# http://localhost:8080
+```
+
+## Documentation
+
+| Document | Contents |
+|----------|----------|
+| **[SYSTEM_GUIDE.md](SYSTEM_GUIDE.md)** | Hardware wiring, how to run, implementation plan, troubleshooting |
+| **[docs/FLOWCHART.md](docs/FLOWCHART.md)** | Recognize → Track → Command pipeline flowcharts |
+| **[guides.txt](guides.txt)** | Copy-paste demo commands for presentation day |
+
+## Architecture
+
+```
+Webcam → Vision Node (Python) → MQTT → ESP8266 → Servo
+                              ↓
+                         Backend → Dashboard (WebSocket)
+```
+
+## MQTT Topics
+
+- `vision/dragonfly/movement` — motor commands (JSON)
+- `vision/dragonfly/heartbeat` — system health
 
 ## Project Structure
 
 ```
-Face_recognition_with_Arcface/
-├── src/
-│   ├── vision_node.py       # Main vision processing + MQTT publisher
-│   ├── face_locking.py      # Face locking & action detection
-│   ├── haar_5pt.py          # Face detection core
-│   └── recognize.py         # ArcFace recognition
-├── backend/
-│   ├── server.js            # MQTT-to-WebSocket relay
-│   └── package.json
-├── dashboard/
-│   └── index.html           # Real-time web dashboard
-├── esp8266/
-│   └── vision_servo/
-│       └── vision_servo.ino # Arduino firmware for ESP8266
-├── data/
-│   └── db/                  # Face database (face_db.npz)
-└── models/
-    └── embedder_arcface.onnx
+src/
+  enroll.py           Speaker enrollment
+  face_locking.py     Single-identity lock + logging
+  vision_node.py      Main runtime
+  motion_commands.py  Command vocabulary
+  recognize.py        ArcFace recognition
+  haar_5pt.py         Detection + alignment
+esp8266/vision_servo/ Arduino firmware (servo on D5)
+backend/              MQTT → WebSocket relay
+dashboard/            Live web monitor
+logs/                 Session evidence (CSV + text)
+models/               embedder_arcface.onnx (not in repo)
+data/db/              face_db.npz (created by enrollment)
 ```
 
-## Quick Start
+## Requirements
 
-### 1. Install Dependencies
-```bash
-pip install -r requirements.txt
-cd backend && npm install
-```
+- Python 3.10+, Node.js 18+, Mosquitto
+- USB camera, ESP8266, SG90 servo, 2-DOF mount
+- ArcFace ONNX model in `models/embedder_arcface.onnx`
 
-### 2. Enroll Your Face
-```bash
-python -m src.enroll --name irere
-```
-
-### 3. Start the System
-
-**On VPS (or local MQTT broker):**
-```bash
-mosquitto -c mosquitto.conf
-```
-
-**On PC - Terminal 1 (Backend):**
-```bash
-cd backend
-npm start
-```
-
-**On PC - Terminal 2 (Vision Node):**
-```bash
-python src/vision_node.py --broker 157.173.101.159 --name irere
-```
-
-### 4. Flash ESP8266
-Upload `esp8266/vision_servo/vision_servo.ino` using Arduino IDE.
-
-### 5. Access Dashboard
-Open: [http://157.173.101.159:9313]([http://157.173.101.159:9313/])
-
-## Assessment Details (Week 06)
-
-### System Description
-This project implements a **Distributed Face Recognition and Locking System** using:
-1.  **Vision Node (PC)**: Detects, recognizes, and tracks faces using ArcFace and MediaPipe. Publishes movement commands.
-2.  **MQTT Broker (VPS)**: Facilitates communication between the PC, ESP8266, and Dashboard.
-3.  **ESP8266 (Edge)**: Subscribes to movement commands and controls a Servo motor to track the face.
-4.  **Web Dashboard**: Visualizes the real-time blocking status and tracking info.
-
-### MQTT Topics
--   `vision/team313/movement`: JSON payload with `status` (MOVE_LEFT, MOVE_RIGHT, CENTERED), `target`, and `locked` state.
--   `vision/team313/heartbeat`: System health status.
-
-### Live Dashboard
-**URL**: [http://157.173.101.159:9313/]
-
-## Face Locking
-The new Face Locking feature (`src/face_locking.py` and `vision_node.py`) allows you to track a single enrolled identity continuously.
-
-**How it works:**
-1.  **Search**: The system looks for the user using ArcFace recognition.
-2.  **Lock**: Once found, it tracks the user's face position.
-3.  **Action Detection**: It measures facial landmarks to detect:
-    - **Blinks**: Using Eye Aspect Ratio (EAR).
-    - **Smiles**: Using mouth width ratios.
-    - **Movement**: Using nose position (Left/Right).
-
-**History**:
-A file named `<name>_history_<timestamp>.txt` is created to record all detected actions.
+See **[SYSTEM_GUIDE.md](SYSTEM_GUIDE.md)** for full hardware wiring and assessment checklist.

@@ -4,345 +4,783 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S.A.R.A. System Dashboard</title>
-    <!-- Use Google Fonts for premium look -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
-        rel="stylesheet">
+    <title>Dragonfly Vision · Live Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-bg: #0a0a12;
-            --panel-bg: #13131f;
-            --accent-color: #00d4ff;
-            /* Neon Blue */
-            --alert-color: #ff0055;
-            /* Neon Red */
-            --success-color: #00ff9d;
-            /* Neon Green */
-            --text-color: #e0e0e0;
+            --bg: #0f1117;
+            --surface: rgba(255, 255, 255, 0.04);
+            --surface-hover: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #eef0f4;
+            --muted: #8b93a7;
+            --accent: #7c6cff;
+            --accent-soft: rgba(124, 108, 255, 0.18);
+            --left: #f472b6;
+            --right: #38bdf8;
+            --center: #34d399;
+            --warn: #fbbf24;
+            --danger: #f87171;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--primary-bg);
-            color: var(--text-color);
-            font-family: 'Roboto', sans-serif;
             margin: 0;
-            padding: 40px 0 32px;
+            min-height: 100vh;
+            font-family: "DM Sans", system-ui, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124, 108, 255, 0.22), transparent),
+                radial-gradient(ellipse 60% 40% at 90% 10%, rgba(56, 189, 248, 0.12), transparent),
+                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(244, 114, 182, 0.08), transparent),
+                var(--bg);
+            padding: 24px;
+        }
+
+        .app {
+            max-width: 1180px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Top bar */
+        .topbar {
+            display: flex;
             align-items: center;
-            min-height: 100vh;
-            overflow-y: auto;
-            overflow-x: hidden;
-            position: relative;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 18px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(16px);
         }
 
-        /* Ambient Background */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background:
-                radial-gradient(circle at 15% 0%, rgba(0, 212, 255, 0.09), transparent 55%),
-                radial-gradient(circle at 85% 100%, rgba(255, 0, 85, 0.12), transparent 55%),
-                radial-gradient(circle at 50% 40%, rgba(0, 255, 157, 0.05), transparent 60%);
-            opacity: 0.9;
-            pointer-events: none;
-            z-index: -1;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-        header {
-            width: 100%;
-            padding: 16px 24px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            background: linear-gradient(to bottom, rgba(19, 19, 31, 0.95), rgba(19, 19, 31, 0.85));
-            backdrop-filter: blur(14px);
-            position: fixed;
-            top: 0;
-        }
-
-        h1 {
-            font-family: 'Orbitron', sans-serif;
-            margin: 0;
-            color: var(--accent-color);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
-        }
-
-        .container {
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), #38bdf8);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 22px;
-            width: 90%;
-            max-width: 1200px;
-            margin-top: 96px;
+            place-items: center;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 24px rgba(124, 108, 255, 0.35);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: "Outfit", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .topbar-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: all 0.35s var(--ease);
+        }
+
+        .pill .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--muted);
+            transition: background 0.35s var(--ease);
+        }
+
+        .pill.connected .dot {
+            background: var(--center);
+            box-shadow: 0 0 10px var(--center);
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        .pill.disconnected .dot {
+            background: var(--danger);
+        }
+
+        .pill.connected {
+            border-color: rgba(52, 211, 153, 0.35);
+            color: var(--center);
+        }
+
+        .pill.disconnected {
+            border-color: rgba(248, 113, 113, 0.35);
+            color: var(--danger);
+        }
+
+        .pill.lock-searching {
+            border-color: rgba(251, 191, 36, 0.35);
+            color: var(--warn);
+        }
+
+        .pill.lock-searching .dot {
+            background: var(--warn);
+            animation: breathe 1.2s ease-in-out infinite;
+        }
+
+        .pill.lock-locked {
+            border-color: rgba(52, 211, 153, 0.35);
+            color: var(--center);
+        }
+
+        .pill.lock-locked .dot {
+            background: var(--center);
+        }
+
+        .pill.unknown-active {
+            border-color: rgba(248, 113, 113, 0.4);
+            color: #fca5a5;
+        }
+
+        .pill.unknown-active .dot {
+            background: #f87171;
+        }
+
+        .pill.unknown-hidden {
+            opacity: 0.45;
+        }
+
+        .face-stage.unknown-nearby {
+            border-color: rgba(248, 113, 113, 0.45);
+            box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.12);
+        }
+
+        .unknown-banner {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
+            font-size: 0.88rem;
+        }
+
+        .unknown-banner.visible {
+            display: block;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.85); }
+        }
+
+        /* Main grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            backdrop-filter: blur(12px);
+        }
+
+        .panel-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
             margin-bottom: 16px;
         }
 
-        .card {
-            background: var(--panel-bg);
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+        /* Face preview */
+        .face-stage {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background:
+                linear-gradient(145deg, rgba(124, 108, 255, 0.08), rgba(56, 189, 248, 0.05)),
+                rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+        }
+
+        .face-stage.locked {
+            border-color: rgba(52, 211, 153, 0.45);
+            box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.15), inset 0 0 40px rgba(52, 211, 153, 0.06);
+        }
+
+        .face-stage.searching {
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+
+        .face-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+        }
+
+        .face-stage img.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .face-empty {
             text-align: center;
-            transition: transform 0.3s ease;
+            padding: 24px;
+            color: var(--muted);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-color);
+        .face-empty-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            border: 2px dashed var(--border);
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            opacity: 0.7;
         }
 
-        .card h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 20px;
+        .face-empty p {
+            margin: 0;
+            font-size: 0.92rem;
         }
 
-        .value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin: 10px 0;
+        .face-empty small {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            opacity: 0.75;
         }
 
-        #movement-status {
-            color: var(--success-color);
-        }
-
-        #timestamp {
-            font-size: 1.5rem;
-            color: #888;
-        }
-
-        #connection-status {
-            font-size: 1.2rem;
-            color: #888;
-        }
-
-        /* Status Indicators */
-        .status-badge {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-weight: bold;
+        .target-chip {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-soft);
+            border: 1px solid rgba(124, 108, 255, 0.25);
             font-size: 0.9rem;
+        }
+
+        .target-chip span {
+            color: var(--muted);
+            font-size: 0.78rem;
             text-transform: uppercase;
+            letter-spacing: 0.08em;
         }
 
-        .connected {
-            background: rgba(0, 255, 157, 0.1);
-            color: var(--success-color);
-            border: 1px solid var(--success-color);
+        .target-chip strong {
+            font-family: "Outfit", sans-serif;
+            font-weight: 600;
+            color: var(--text);
         }
 
-        .disconnected {
-            background: rgba(255, 0, 85, 0.1);
-            color: var(--alert-color);
-            border: 1px solid var(--alert-color);
+        /* Movement panel */
+        .status-hero {
+            font-family: "Outfit", sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin: 0 0 8px;
+            transition: color 0.4s var(--ease);
         }
 
-        /* Animation for movement */
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
-            }
+        .status-hero.move-left { color: var(--left); }
+        .status-hero.move-right { color: var(--right); }
+        .status-hero.centered { color: var(--center); }
+        .status-hero.idle { color: var(--muted); }
 
-            70% {
-                transform: scale(1.05);
-                box-shadow: 0 0 0 10px rgba(0, 212, 255, 0);
-            }
-
-            100% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(0, 212, 255, 0);
-            }
+        .status-sub {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 28px;
         }
 
-        .active-update {
-            animation: pulse 0.5s ease-out;
+        /* Track visualizer */
+        .track-wrap {
+            margin-bottom: 28px;
         }
 
-        #log-panel {
+        .track-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .track-bar {
+            position: relative;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .track-center-zone {
+            position: absolute;
+            left: 40%;
+            width: 20%;
+            height: 100%;
+            background: rgba(52, 211, 153, 0.2);
+            border-left: 1px solid rgba(52, 211, 153, 0.3);
+            border-right: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .track-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 18px;
+            margin: -9px 0 0 -9px;
+            border-radius: 50%;
+            background: var(--text);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 4px 16px rgba(0, 0, 0, 0.4);
+            transition: left 0.35s var(--ease), background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .track-marker.move-left {
+            left: 18%;
+            background: var(--left);
+            box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.25), 0 4px 16px rgba(244, 114, 182, 0.3);
+        }
+
+        .track-marker.move-right {
+            left: 82%;
+            background: var(--right);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25), 0 4px 16px rgba(56, 189, 248, 0.3);
+        }
+
+        .track-marker.centered {
+            left: 50%;
+            background: var(--center);
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25), 0 4px 16px rgba(52, 211, 153, 0.3);
+        }
+
+        .track-marker.idle {
+            left: 50%;
+            opacity: 0.35;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stat-box {
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+        }
+
+        .stat-box label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .stat-box .val {
+            font-family: "Outfit", sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        /* Activity feed */
+        .feed-panel {
             grid-column: 1 / -1;
-            text-align: left;
-            max-height: 200px;
-            overflow-y: auto;
-            font-family: monospace;
-            font-size: 0.9rem;
-            color: #aaa;
         }
 
-        .log-entry {
-            margin: 2px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        .feed-list {
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+
+        .feed-item {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            animation: slideIn 0.35s var(--ease);
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feed-time {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .feed-msg {
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
+        .feed-msg .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .tag-info { background: rgba(124, 108, 255, 0.2); color: #a89bff; }
+        .tag-move { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+        .tag-lock { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; }
+        .tag-warn { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+
+        .last-update {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-align: right;
+            margin-top: 12px;
         }
     </style>
 </head>
 
 <body>
-
-    <header>
-        <h1>S.A.R.A. Vision Control</h1>
-        <div style="margin-top: 5px; font-size: 0.8rem; color: #666;">Distributed Actuation System • Team 313</div>
-    </header>
-
-    <div class="container">
-        <!-- Face Picture Card -->
-        <div class="card">
-            <h2>Face Picture</h2>
-            <div id="face-container"
-                style="display: flex; justify-content: center; align-items: center; min-height: 200px;">
-                <img id="face-image" src="" alt="No face detected"
-                    style="max-width: 100%; max-height: 300px; border-radius: 8px; display: none; border: 2px solid var(--accent-color);" />
-                <div id="no-face-msg" style="color: #666; font-size: 1rem;">Waiting for face...</div>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">◎</div>
+                <div>
+                    <h1>Dragonfly Vision</h1>
+                    <p>Face lock · servo tracking · live feed</p>
+                </div>
             </div>
-        </div>
-
-        <!-- Movement Status Card -->
-        <div class="card">
-            <h2>Tracking Status</h2>
-            <div id="movement-status" class="value">WAITING...</div>
-            <div id="target-info" style="font-size: 1.2rem; color: #aaa; margin-top: 10px;">Target: --</div>
-            <div id="lock-status" class="status-badge" style="background: #333; color: #888; margin-top: 5px;">SEARCHING
+            <div class="topbar-meta">
+                <div id="lock-status" class="pill lock-searching">
+                    <span class="dot"></span>
+                    <span id="lock-label">Searching</span>
+                </div>
+                <div id="unknown-status" class="pill unknown-hidden">
+                    <span class="dot"></span>
+                    <span id="unknown-label">No stranger</span>
+                </div>
+                <div id="connection-status" class="pill disconnected">
+                    <span class="dot"></span>
+                    <span id="conn-label">Offline</span>
+                </div>
             </div>
-            <div id="confidence" style="font-size: 0.9rem; color: #666; margin-top: 5px;">Confidence: --</div>
-        </div>
+        </header>
 
-        <!-- System State Card -->
-        <div class="card">
-            <h2>System Connection</h2>
-            <div id="connection-status" class="status-badge disconnected">Disconnected</div>
-            <div id="timestamp" class="value" style="margin-top: 20px;">--:--:--</div>
-        </div>
+        <div class="main-grid">
+            <!-- Left: face -->
+            <section class="panel">
+                <div class="panel-label">Target preview</div>
+                <div id="face-stage" class="face-stage searching">
+                    <img id="face-image" src="" alt="Locked target">
+                    <div id="no-face-msg" class="face-empty">
+                        <div class="face-empty-icon">◌</div>
+                        <p>No face locked yet</p>
+                        <small>Stand in front of the camera to acquire target</small>
+                    </div>
+                </div>
+                <div class="target-chip">
+                    <span>Tracking</span>
+                    <strong id="target-info">—</strong>
+                </div>
+                <div id="unknown-banner" class="unknown-banner">
+                    Unknown face detected — not the locked target
+                </div>
+            </section>
 
-        <!-- Log Panel -->
-        <div class="card" id="log-panel">
-            <h2>Event Log</h2>
-            <div id="logs"></div>
+            <!-- Right: movement -->
+            <section class="panel">
+                <div class="panel-label">Servo command</div>
+                <h2 id="movement-status" class="status-hero idle">Waiting</h2>
+                <p id="status-sub" class="status-sub">Connect vision node to begin tracking</p>
+
+                <div class="track-wrap">
+                    <div class="track-labels">
+                        <span>Left</span>
+                        <span>Center</span>
+                        <span>Right</span>
+                    </div>
+                    <div class="track-bar">
+                        <div class="track-center-zone"></div>
+                        <div id="track-marker" class="track-marker idle"></div>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <label>Confidence</label>
+                        <div id="confidence" class="val">—</div>
+                    </div>
+                    <div class="stat-box">
+                        <label>Last signal</label>
+                        <div id="timestamp" class="val">—:—:—</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feed -->
+            <section class="panel feed-panel">
+                <div class="panel-label">Activity</div>
+                <div id="logs" class="feed-list"></div>
+                <div id="last-update" class="last-update">Waiting for data…</div>
+            </section>
         </div>
     </div>
 
     <script>
-        // Connect to Backend running on PC
-        const wsUrl = `ws://10.12.75.96:9002`;
+        const wsUrl = `ws://${location.hostname}:9002`;
         let ws;
+        let lastStatus = '';
+        let lastLock = null;
+        let lastUnknown = null;
 
         const statusEl = document.getElementById('movement-status');
+        const statusSubEl = document.getElementById('status-sub');
         const connEl = document.getElementById('connection-status');
+        const connLabelEl = document.getElementById('conn-label');
+        const lockEl = document.getElementById('lock-status');
+        const lockLabelEl = document.getElementById('lock-label');
         const timeEl = document.getElementById('timestamp');
         const confEl = document.getElementById('confidence');
         const logsEl = document.getElementById('logs');
+        const targetEl = document.getElementById('target-info');
+        const faceImageEl = document.getElementById('face-image');
+        const noFaceMsgEl = document.getElementById('no-face-msg');
+        const faceStageEl = document.getElementById('face-stage');
+        const trackMarkerEl = document.getElementById('track-marker');
+        const lastUpdateEl = document.getElementById('last-update');
+        const unknownEl = document.getElementById('unknown-status');
+        const unknownLabelEl = document.getElementById('unknown-label');
+        const unknownBannerEl = document.getElementById('unknown-banner');
+
+        const STATUS_COPY = {
+            MOVED_LEFT: { label: 'Moved left', sub: 'Speaker left of center — servo panning left', cls: 'move-left' },
+            MOVE_LEFT: { label: 'Moved left', sub: 'Speaker left of center — servo panning left', cls: 'move-left' },
+            MOVED_RIGHT: { label: 'Moved right', sub: 'Speaker right of center — servo panning right', cls: 'move-right' },
+            MOVE_RIGHT: { label: 'Moved right', sub: 'Speaker right of center — servo panning right', cls: 'move-right' },
+            CENTERED: { label: 'Centered', sub: 'Speaker aligned — holding position', cls: 'centered' },
+            STOPPED: { label: 'Stopped', sub: 'Brief occlusion — holding position for re-acquisition', cls: 'centered' },
+            SCAN: { label: 'Scanning', sub: 'Speaker not found — servo sweeping to re-acquire', cls: 'idle' },
+            NO_FACE: { label: 'Scanning', sub: 'Speaker not found — servo sweeping to re-acquire', cls: 'idle' },
+            OUT_OF_FRAME: { label: 'Out of frame', sub: 'Speaker left the frame — entering search mode', cls: 'idle' },
+            WAITING: { label: 'Waiting', sub: 'Connect vision node to begin tracking', cls: 'idle' }
+        };
+
+        function formatStatus(raw) {
+            return STATUS_COPY[raw] || { label: raw.replace(/_/g, ' '), sub: 'Live update received', cls: 'idle' };
+        }
+
+        function setConnection(online) {
+            connEl.className = 'pill ' + (online ? 'connected' : 'disconnected');
+            connLabelEl.textContent = online ? 'Live' : 'Offline';
+        }
+
+        function setUnknownState(detected) {
+            if (detected === lastUnknown) return;
+            lastUnknown = detected;
+
+            if (detected) {
+                unknownEl.className = 'pill unknown-active';
+                unknownLabelEl.textContent = 'Unknown';
+                unknownBannerEl.classList.add('visible');
+                faceStageEl.classList.add('unknown-nearby');
+                addLog('Unknown face in frame', 'warn');
+            } else {
+                unknownEl.className = 'pill unknown-hidden';
+                unknownLabelEl.textContent = 'No stranger';
+                unknownBannerEl.classList.remove('visible');
+                faceStageEl.classList.remove('unknown-nearby');
+            }
+        }
+
+        function setLockState(locked) {
+            if (locked === lastLock) return;
+            lastLock = locked;
+
+            if (locked) {
+                lockEl.className = 'pill lock-locked';
+                lockLabelEl.textContent = 'Locked';
+                faceStageEl.className = 'face-stage locked';
+            } else {
+                lockEl.className = 'pill lock-searching';
+                lockLabelEl.textContent = 'Searching';
+                faceStageEl.className = 'face-stage searching';
+            }
+        }
+
+        function setMovement(status) {
+            const info = formatStatus(status);
+            statusEl.textContent = info.label;
+            statusEl.className = 'status-hero ' + info.cls;
+            statusSubEl.textContent = info.sub;
+            trackMarkerEl.className = 'track-marker ' + info.cls;
+
+            if (status !== lastStatus) {
+                addLog(info.label, getTagForStatus(status));
+                lastStatus = status;
+            }
+        }
+
+        function getTagForStatus(status) {
+            if (status === 'SCAN' || status === 'NO_FACE' || status === 'OUT_OF_FRAME') return 'warn';
+            if (status === 'CENTERED' || status === 'STOPPED') return 'lock';
+            if (status.includes('LEFT') || status.includes('RIGHT')) return 'move';
+            return 'info';
+        }
 
         function connect() {
             ws = new WebSocket(wsUrl);
 
             ws.onopen = () => {
-                console.log('Connected to Backend');
-                connEl.textContent = 'CONNECTED';
-                connEl.className = 'status-badge connected';
-                addLog('System connected to backend.');
+                setConnection(true);
+                addLog('Connected to backend', 'info');
             };
 
             ws.onclose = () => {
-                console.log('Disconnected');
-                connEl.textContent = 'DISCONNECTED';
-                connEl.className = 'status-badge disconnected';
-                addLog('Connection lost. Reconnecting...');
+                setConnection(false);
+                addLog('Connection lost — retrying…', 'warn');
                 setTimeout(connect, 3000);
             };
 
             ws.onmessage = (event) => {
                 try {
                     const data = JSON.parse(event.data);
-
-                    // Handle STATUS messages
                     if (data.type === 'STATUS') {
-                        addLog(data.message);
+                        addLog(data.message, 'info');
                         return;
                     }
-
-                    // Handle MQTT Movement messages
-                    // Expected: { "status": "MOVE_LEFT", "confidence": 0.9, "timestamp": ... }
-                    if (data.status) {
-                        updateDashboard(data);
-                    }
-                } catch (e) {
-                    console.log('Non-JSON message:', event.data);
+                    if (data.status) updateDashboard(data);
+                } catch (_) {
+                    /* ignore non-json */
                 }
             };
         }
 
-        const targetEl = document.getElementById('target-info');
-        const lockEl = document.getElementById('lock-status');
-        const faceImageEl = document.getElementById('face-image');
-        const noFaceMsgEl = document.getElementById('no-face-msg');
-
         function updateDashboard(data) {
-            statusEl.textContent = data.status;
+            setMovement(data.status);
+            setLockState(!!data.locked);
+            setUnknownState(!!data.unknown_detected);
 
-            // Update Target Info
-            if (data.target) targetEl.textContent = `Target: ${data.target}`;
+            if (data.target) {
+                targetEl.textContent = data.target;
+            }
 
-            // Update Face Image - only update if new image received
             if (data.face_image) {
                 faceImageEl.src = 'data:image/jpeg;base64,' + data.face_image;
-                faceImageEl.style.display = 'block';
+                faceImageEl.classList.add('visible');
                 noFaceMsgEl.style.display = 'none';
-            }
-            // Only clear image when target is lost (not locked)
-            else if (!data.locked) {
-                faceImageEl.style.display = 'none';
+            } else if (!data.locked) {
+                faceImageEl.classList.remove('visible');
                 noFaceMsgEl.style.display = 'block';
             }
-            // If locked but no new image, keep showing existing image
 
-            // Update Lock Status
-            if (data.locked) {
-                lockEl.textContent = "LOCKED";
-                lockEl.style.background = "rgba(0, 255, 157, 0.2)";
-                lockEl.style.color = "#00ff9d";
-                lockEl.style.border = "1px solid #00ff9d";
-            } else {
-                lockEl.textContent = "SEARCHING";
-                lockEl.style.background = "rgba(255, 165, 0, 0.2)";
-                lockEl.style.color = "orange";
-                lockEl.style.border = "1px solid orange";
+            if (data.confidence != null) {
+                confEl.textContent = (data.confidence * 100).toFixed(0) + '%';
             }
 
-            // Visual feedback based on status
-            if (data.status === 'MOVE_LEFT') {
-                statusEl.style.color = '#ff0055'; // Red
-            } else if (data.status === 'MOVE_RIGHT') {
-                statusEl.style.color = '#00d4ff'; // Blue
-            } else if (data.status === 'CENTERED') {
-                statusEl.style.color = '#00ff9d'; // Green
+            const now = new Date();
+            timeEl.textContent = now.toLocaleTimeString();
+            lastUpdateEl.textContent = 'Updated ' + now.toLocaleTimeString();
+
+            if (data.locked && (data.status === 'SCAN' || data.status === 'NO_FACE')) {
+                lockLabelEl.textContent = 'Recovering';
+            } else if (data.locked) {
+                lockLabelEl.textContent = 'Locked';
             } else {
-                statusEl.style.color = '#888';
+                lockLabelEl.textContent = 'Searching';
             }
-
-            statusEl.parentElement.classList.remove('active-update');
-            void statusEl.parentElement.offsetWidth; // Trigger reflow
-            statusEl.parentElement.classList.add('active-update');
-
-            if (data.confidence) confEl.textContent = `Confidence: ${(data.confidence * 100).toFixed(1)}%`;
-
-            const date = new Date();
-            timeEl.textContent = date.toLocaleTimeString();
         }
 
-        function addLog(msg) {
-            const entry = document.createElement('div');
-            entry.className = 'log-entry';
-            entry.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
-            logsEl.insertBefore(entry, logsEl.firstChild);
+        function addLog(msg, tag = 'info') {
+            const item = document.createElement('div');
+            item.className = 'feed-item';
+            item.innerHTML =
+                '<div class="feed-time">' + new Date().toLocaleTimeString() + '</div>' +
+                '<div class="feed-msg"><span class="tag tag-' + tag + '">' + tag + '</span>' + msg + '</div>';
+            logsEl.insertBefore(item, logsEl.firstChild);
+
+            while (logsEl.children.length > 30) {
+                logsEl.removeChild(logsEl.lastChild);
+            }
         }
 
-        // Init
         connect();
     </script>
 </body>

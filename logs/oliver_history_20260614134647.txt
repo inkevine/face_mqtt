@@ -1,0 +1,23 @@
+13:50:55 | LOCK_ACQUIRED | speaker=oliver | conf=0.76 | motor=CENTERED | speaker locked (sim=0.76)
+13:50:55 | MOVED_LEFT | speaker=oliver | conf=0.76 | motor=MOVED_LEFT | speaker left of center — rotate camera left
+13:50:55 | CENTERED | speaker=oliver | conf=0.78 | motor=CENTERED | face centered in frame
+13:50:56 | MOVED_RIGHT | speaker=oliver | conf=0.82 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+13:50:59 | CENTERED | speaker=oliver | conf=0.79 | motor=CENTERED | face centered in frame
+13:51:03 | MOVED_RIGHT | speaker=oliver | conf=0.77 | motor=MOVED_RIGHT | speaker right of center — rotate camera right
+13:51:05 | CENTERED | speaker=oliver | conf=0.72 | motor=CENTERED | face centered in frame
+13:51:08 | STOPPED | speaker=oliver | conf=0.67 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+13:51:09 | OUT_OF_FRAME | speaker=oliver | conf=0.67 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+13:51:09 | LOCK_LOST | speaker=oliver | conf=0.67 | motor=SCAN | target disappeared
+13:51:31 | LOCK_ACQUIRED | speaker=oliver | conf=0.80 | motor=CENTERED | speaker locked (sim=0.80)
+13:51:31 | MOVED_LEFT | speaker=oliver | conf=0.80 | motor=MOVED_LEFT | speaker left of center — rotate camera left
+13:51:31 | CENTERED | speaker=oliver | conf=0.83 | motor=CENTERED | face centered in frame
+13:51:31 | MOVED_LEFT | speaker=oliver | conf=0.75 | motor=MOVED_LEFT | speaker left of center — rotate camera left
+13:51:33 | STOPPED | speaker=oliver | conf=0.75 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+13:51:34 | OUT_OF_FRAME | speaker=oliver | conf=0.75 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+13:51:34 | LOCK_LOST | speaker=oliver | conf=0.75 | motor=SCAN | target disappeared
+13:51:40 | LOCK_ACQUIRED | speaker=oliver | conf=0.70 | motor=CENTERED | speaker locked (sim=0.70)
+13:51:40 | CENTERED | speaker=oliver | conf=0.70 | motor=CENTERED | face centered in frame
+13:51:40 | MOVED_LEFT | speaker=oliver | conf=0.58 | motor=MOVED_LEFT | speaker left of center — rotate camera left
+13:51:42 | STOPPED | speaker=oliver | conf=0.58 | motor=STOPPED | brief occlusion — holding position for re-acquisition
+13:51:45 | OUT_OF_FRAME | speaker=oliver | conf=0.58 | motor=OUT_OF_FRAME | speaker left frame — entering scan mode
+13:51:45 | LOCK_LOST | speaker=oliver | conf=0.58 | motor=SCAN | target disappeared
